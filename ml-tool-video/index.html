@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ML Pipeline Explorer</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121933; --panel2:#18213f; --line:#26305a;
+    --ink:#e8ecff; --mute:#8f9bc7; --blue:#5b8cff; --cyan:#3fd2e0;
+    --pos:#ff6b81; --neg:#3ddc97; --amber:#ffb547; --violet:#a98bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:540px;height:960px;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(600px 400px at 80% -10%,#1d2a66 0%,transparent 60%),
+       radial-gradient(500px 400px at -10% 100%,#2a1a55 0%,transparent 60%),var(--bg)}
+
+  /* browser chrome */
+  .chrome{height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#0e1430;border-bottom:1px solid var(--line)}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .url{flex:1;margin-left:10px;height:24px;border-radius:12px;background:#1a2246;display:flex;align-items:center;
+    padding:0 12px;font-size:12px;color:var(--mute);gap:6px}
+  .url b{color:var(--ink);font-weight:500}
+
+  header{padding:14px 20px 8px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));
+    display:grid;place-items:center;font-weight:800;font-size:15px}
+  .brand h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .brand span{font-size:11px;color:var(--mute);display:block;font-weight:500;letter-spacing:.6px;text-transform:uppercase}
+  .lesson{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline}
+  .lesson .k{font-size:11px;color:var(--cyan);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+  .lesson .t{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-top:2px}
+  .prog{height:4px;background:#1a2246;border-radius:2px;margin-top:10px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .8s ease}
+
+  /* pipeline */
+  .pipe{position:relative;margin:12px 16px 0;height:86px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  .pipe svg{position:absolute;inset:0}
+  .node{position:absolute;top:14px;width:58px;text-align:center;font-size:10px;color:var(--mute);font-weight:600;transition:color .3s}
+  .node .ic{width:40px;height:40px;margin:0 auto 5px;border-radius:12px;background:var(--panel2);border:1.5px solid var(--line);
+    display:grid;place-items:center;font-size:18px;transition:all .35s}
+  .node.on{color:var(--ink)}
+  .node.on .ic{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(63,210,224,.15),0 0 18px rgba(63,210,224,.45);background:#173049}
+  .node.done .ic{border-color:var(--blue)}
+
+  /* stage */
+  .stage{position:relative;margin:12px 16px 0;height:560px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .scene{position:absolute;inset:0;padding:18px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+  .scene.show{opacity:1;transform:none}
+  .sub{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;font-size:13px !important;border-radius:999px;background:var(--panel2);
+    border:1px solid var(--line);font-size:12px;font-weight:600;margin:0 6px 6px 0;opacity:0;transform:scale(.8);transition:all .35s}
+  .chip.show{opacity:1;transform:none}
+  .btn{display:inline-block;padding:13px 26px;font-size:15px !important;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));
+    font-weight:700;font-size:13px;transition:transform .12s,filter .2s}
+  .btn.press{transform:scale(.94);filter:brightness(1.3)}
+
+  /* intro */
+  .hero{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .hero .big{font-size:40px;font-weight:900;line-height:1.05;letter-spacing:-1px}
+  .grad{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;color:transparent}
+  .flow{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+  .flow div{padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:700;
+    opacity:.25;transition:all .3s}
+  .flow div.lit{opacity:1;border-color:var(--cyan);box-shadow:0 0 14px rgba(63,210,224,.4)}
+  .flow span{align-self:center;color:var(--mute)}
+
+  /* file */
+  .drop{height:104px;font-size:14px !important;border:2px dashed #34407a;border-radius:14px;display:grid;place-items:center;color:var(--mute);font-size:13px;transition:all .3s}
+  .drop.hot{border-color:var(--cyan);background:rgba(63,210,224,.07);color:var(--ink)}
+  .fileicon{position:absolute;left:330px;top:-80px;width:150px;padding:10px;border-radius:10px;background:#1f2a55;border:1px solid #3a4890;
+    font-size:11px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:all 1.1s cubic-bezier(.5,0,.2,1)}
+  .fileicon .f{width:22px;height:28px;border-radius:4px;background:var(--neg);display:grid;place-items:center;font-size:8px;color:#062}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:14px}
+  th{color:var(--mute);font-weight:600;text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}
+  td{padding:7.5px 5px;border-bottom:1px solid #1c2448;opacity:0;transition:opacity .3s}
+  tr.show td{opacity:1}
+  .tag{padding:2px 7px;border-radius:6px;font-weight:700;font-size:10px}
+  .tag.p{background:rgba(255,107,129,.16);color:var(--pos)} .tag.n{background:rgba(61,220,151,.16);color:var(--neg)}
+  .y{color:var(--amber);font-weight:700}
+
+  /* explore */
+  .select{display:flex;gap:8px;margin-bottom:16px}
+  .opt{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:12px;font-weight:700;color:var(--mute);transition:all .25s}
+  .opt.sel{color:var(--ink);border-color:var(--blue);background:#1c2d66}
+  .bars{display:flex;gap:44px;height:315px;align-items:flex-end;justify-content:center;padding-bottom:30px;position:relative;border-bottom:1px solid var(--line)}
+  .barcol{width:110px;display:flex;flex-direction:column-reverse;position:relative}
+  .seg{width:100%;height:0;transition:height .9s cubic-bezier(.3,0,.2,1);display:grid;place-items:center;font-size:15px;font-weight:800;overflow:hidden}
+  .seg.p{background:linear-gradient(180deg,#ff8a9c,#e64b66);border-radius:8px 8px 0 0}
+  .seg.n{background:linear-gradient(180deg,#5fe8ab,#22b878)}
+  .barcol label{position:absolute;bottom:-26px;width:100%;text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+  .legend{display:flex;gap:16px;justify-content:center;margin-top:30px;font-size:12px;color:var(--mute);font-weight:600}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .insight{margin-top:20px;padding:14px;border-radius:12px;background:rgba(255,181,71,.09);border:1px solid rgba(255,181,71,.35);
+    font-size:13px;font-weight:600;opacity:0;transition:opacity .5s}
+  .insight.show{opacity:1}
+
+  /* split */
+  .slider{position:relative;height:40px;margin:6px 6px 6px}
+  .track{position:absolute;top:17px;left:0;right:0;height:6px;border-radius:3px;background:#2a3566}
+  .fill{position:absolute;top:17px;left:0;height:6px;border-radius:3px;background:var(--blue);width:50%}
+  .knob{position:absolute;top:8px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(91,140,255,.35)}
+  .pct{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin:4px 2px 14px}
+  .grid{display:grid;grid-template-columns:repeat(40,1fr);gap:2.5px;margin-top:4px}
+  .grid i{aspect-ratio:1;border-radius:3px;background:#2a3566;transition:background .25s}
+  .grid i.tr{background:var(--blue)} .grid i.te{background:var(--amber)}
+  .counts{display:flex;gap:12px;margin-top:16px}
+  .count{flex:1;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+  .count b{font-size:28px;font-weight:900;display:block} .count span{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+
+  /* forest */
+  .forest{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+  .tree{height:140px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);position:relative;display:grid;place-items:center;transition:all .3s}
+  .tree svg{width:70px;height:80px}
+  .tree svg *{transition:stroke-dashoffset .6s,opacity .4s}
+  .vote{position:absolute;bottom:6px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;opacity:0;transition:opacity .3s}
+  .tree.vp{border-color:var(--pos)} .tree.vn{border-color:var(--neg)}
+  .tree.vp .vote{opacity:1;background:rgba(255,107,129,.2);color:var(--pos)}
+  .tree.vn .vote{opacity:1;background:rgba(61,220,151,.2);color:var(--neg)}
+  .patient{margin-top:18px;padding:14px;border-radius:12px;background:#151f45;border:1px solid #33408a;font-size:13px;display:flex;gap:10px;align-items:center;opacity:0;transition:opacity .4s}
+  .patient.show{opacity:1}
+  .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--pos));display:grid;place-items:center;font-weight:800}
+  .tally{display:flex;align-items:center;gap:10px;margin-top:18px}
+  .tbar{flex:1;height:36px;border-radius:9px;background:#1a2246;overflow:hidden;display:flex}
+  .tbar i{height:100%;transition:width .4s} .tbar .p{background:var(--pos)} .tbar .n{background:var(--neg)}
+  .verdict{font-size:15px;font-weight:900;padding:8px 12px;border-radius:10px;background:rgba(255,107,129,.18);color:var(--pos);opacity:0;transition:opacity .4s}
+  .verdict.show{opacity:1}
+  .trainbar{height:8px;border-radius:4px;background:#1a2246;overflow:hidden;margin-bottom:10px}
+  .trainbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neg),var(--cyan))}
+
+  /* score */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .metric{padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+  .metric span{font-size:10.5px;color:var(--mute);font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .metric b{display:block;font-size:36px;font-weight:900;margin-top:2px}
+  .row2{display:flex;gap:12px;margin-top:14px}
+  .cm{flex:1.1}
+  .cmg{display:grid;grid-template-columns:42px 1fr 1fr;gap:5px;font-size:10px;color:var(--mute);font-weight:700}
+  .cmg .c{height:100px;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;transform:scale(.6);opacity:0;transition:all .4s}
+  .cmg .c.show{transform:none;opacity:1}
+  .cmg .ax{display:grid;place-items:center;text-align:center}
+  .roc{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .roc svg{width:100%;height:205px;margin-top:6px}
+
+  /* predict */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fld{padding:16px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+  .tog{width:38px;height:22px;border-radius:11px;background:#2a3566;position:relative;transition:background .25s}
+  .tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .25s}
+  .tog.on{background:var(--pos)} .tog.on::after{left:19px}
+  .result{margin-top:22px;padding:22px 18px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);text-align:center;transition:all .4s}
+  .result .lab{font-size:11px;color:var(--mute);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .result .val{font-size:38px;font-weight:900;margin:6px 0}
+  .gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--neg),var(--amber),var(--pos));position:relative;margin:12px 4px 4px}
+  .gauge i{position:absolute;top:-6px;width:4px;height:26px;border-radius:2px;background:#fff;left:0;transition:left 1s cubic-bezier(.3,0,.2,1);box-shadow:0 0 8px #fff}
+  .cta{position:absolute;inset:0;background:rgba(11,16,32,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    opacity:0;transition:opacity .6s;padding:24px}
+  .cta.show{opacity:1}
+  .cta .big{font-size:30px;font-weight:900;line-height:1.15}
+  .cta ol{margin-top:20px;text-align:left;font-size:15px;font-weight:700;line-height:1.9;color:var(--mute)}
+  .cta ol b{color:var(--ink)}
+  .follow{margin-top:22px;padding:12px 26px;border-radius:12px;background:linear-gradient(135deg,var(--pos),var(--violet));font-size:17px;font-weight:900}
+
+  /* caption */
+  .cap{position:absolute;left:16px;right:16px;bottom:22px;min-height:92px;padding:14px 18px;border-radius:16px;
+    background:rgba(8,12,28,.88);border:1px solid var(--line);font-size:19px;font-weight:800;line-height:1.3;text-align:center;
+    display:flex;align-items:center;justify-content:center}
+  .cap em{font-style:normal;color:var(--cyan)}
+
+  /* cursor */
+  #cursor{position:absolute;left:600px;top:500px;width:26px;height:26px;z-index:50;transition:left .8s cubic-bezier(.45,0,.2,1),top .8s cubic-bezier(.45,0,.2,1);pointer-events:none}
+  #cursor .ring{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--cyan);opacity:0;transform:scale(.4)}
+  #cursor .ring.go{animation:ring .5s ease-out}
+  @keyframes ring{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.8)}}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="chrome">
+  <div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div>
+  <div class="url">🔒 <b>ml-pipeline-explorer</b>/lesson/diabetes</div>
+</div>
+
+<header>
+  <div class="brand"><div class="logo">M</div><div><h1>ML Pipeline Explorer</h1><span>No-code machine learning</span></div></div>
+  <div class="lesson"><div><div class="k" id="lk">Welcome</div><div class="t" id="lt">Data → Prediction</div></div></div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+
+<div class="pipe">
+  <svg width="508" height="86" id="pipesvg"></svg>
+</div>
+
+<div class="stage" id="stage">
+  <!-- 0 intro -->
+  <section class="scene" id="s0"><div class="hero">
+    <div class="sub">Interactive lesson</div>
+    <div class="big">Learn ML<br><span class="grad">without code</span></div>
+    <div class="flow" id="flow"><div>Data</div><span>→</span><div>Explore</div><span>→</span><div>Split</div><span>→</span><div>Train</div><span>→</span><div>Score</div><span>→</span><div>Predict</div></div>
+  </div></section>
+
+  <!-- 1 file -->
+  <section class="scene" id="s1">
+    <div class="sub">Step 1 · Load data</div>
+    <div style="position:relative">
+      <div class="drop" id="drop">Drop a CSV file here</div>
+      <div class="fileicon" id="fileicon"><div class="f">CSV</div>diabetes_dataset.csv</div>
+    </div>
+    <div style="margin-top:12px" id="chips1">
+      <span class="chip">📋 520 rows</span><span class="chip">🧬 16 features</span><span class="chip">🎯 target: class</span>
+    </div>
+    <table id="tbl"><thead><tr><th>Age</th><th>Gender</th><th>Polyuria</th><th>Polydipsia</th><th>Weakness</th><th>class</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <!-- 2 explore -->
+  <section class="scene" id="s2">
+    <div class="sub">Step 2 · Distributions</div>
+    <div class="select"><div class="opt sel" id="o1">Polyuria</div><div class="opt" id="o2">Polydipsia</div><div class="opt">Gender</div></div>
+    <div class="bars">
+      <div class="barcol"><div class="seg n" id="bn0"></div><div class="seg p" id="bp0"></div><label>No</label></div>
+      <div class="barcol"><div class="seg n" id="bn1"></div><div class="seg p" id="bp1"></div><label>Yes</label></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neg)"></i>Negative</span></div>
+    <div class="insight" id="ins">💡 <span id="instext"></span></div>
+  </section>
+
+  <!-- 3 split -->
+  <section class="scene" id="s3">
+    <div class="sub">Step 3 · Data sampler</div>
+    <div class="slider" id="slider"><div class="track"></div><div class="fill" id="sfill"></div><div class="knob" id="knob"></div></div>
+    <div class="pct"><span style="color:var(--blue)">Train <span id="ptr">50</span>%</span><span style="color:var(--amber)">Test <span id="pte">50</span>%</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="counts">
+      <div class="count"><b id="ctr" style="color:var(--blue)">0</b><span>Training rows</span></div>
+      <div class="count"><b id="cte" style="color:var(--amber)">0</b><span>Testing rows</span></div>
+    </div>
+  </section>
+
+  <!-- 4 train -->
+  <section class="scene" id="s4">
+    <div class="sub">Step 4 · Random Forest · 10 trees</div>
+    <div class="trainbar"><i id="tbar"></i></div>
+    <div class="forest" id="forest"></div>
+    <div class="patient" id="patient"><div class="av">P</div><div><b>Test patient</b> · 35 F · Polydipsia ✓ · Weakness ✓ · Weight loss ✓</div></div>
+    <div class="tally"><div class="tbar"><i class="p" id="tp" style="width:0"></i><i class="n" id="tn" style="width:0"></i></div>
+      <div class="verdict" id="verdict">9 vs 1 → Positive</div></div>
+  </section>
+
+  <!-- 5 score -->
+  <section class="scene" id="s5">
+    <div class="sub">Step 5 · Test &amp; score · 156 unseen rows</div>
+    <div class="metrics">
+      <div class="metric"><span>Accuracy</span><b id="m0">0%</b></div>
+      <div class="metric"><span>AUC</span><b id="m1">0.00</b></div>
+      <div class="metric"><span>Precision</span><b id="m2">0%</b></div>
+      <div class="metric"><span>Recall</span><b id="m3">0%</b></div>
+    </div>
+    <div class="row2">
+      <div class="cm">
+        <div class="sub" style="margin:0 0 6px">Confusion matrix</div>
+        <div class="cmg">
+          <div></div><div class="ax">pred Neg</div><div class="ax">pred Pos</div>
+          <div class="ax">Neg</div><div class="c" style="background:#1f9e67">59</div><div class="c" style="background:#5a2333">1</div>
+          <div class="ax">Pos</div><div class="c" style="background:#5a2333">3</div><div class="c" style="background:#d9475f">93</div>
+        </div>
+      </div>
+      <div class="roc"><div class="sub" style="margin:0">ROC curve · AUC 0.997</div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 100 L100 0" stroke="#34407a" stroke-dasharray="3 3" fill="none" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <clipPath id="rc"><rect id="rocr" x="0" y="0" width="0" height="100"/></clipPath><path d="M0 100 L0 32.3 L0 15.6 L0 8.3 L1.7 4.2 L1.7 3.1 L1.7 1 L11.7 1 L25 0 L100 0 L100 100Z" fill="rgba(63,210,224,.18)" clip-path="url(#rc)"/><path d="M0.8 100 L0.8 32.3 L0.8 15.6 L0.8 8.3 L2 4.2 L2 1.2 L11.7 1.2 L25 1 L100 1" stroke="#3fd2e0" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" clip-path="url(#rc)"/>
+        </svg></div>
+    </div>
+  </section>
+
+  <!-- 6 predict -->
+  <section class="scene" id="s6">
+    <div class="sub">Step 6 · Predict a new patient</div>
+    <div class="form">
+      <div class="fld">Age <span style="color:var(--cyan)">45</span></div>
+      <div class="fld">Gender <span style="color:var(--cyan)">Male</span></div>
+      <div class="fld">Polyuria <div class="tog" id="t1"></div></div>
+      <div class="fld">Polydipsia <div class="tog" id="t2"></div></div>
+      <div class="fld">Weakness <div class="tog"></div></div>
+      <div class="fld">Obesity <div class="tog"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:16px"><span class="btn" id="pbtn">⚡ Predict</span></div>
+    <div class="result" id="result">
+      <div class="lab">Random Forest says</div>
+      <div class="val" id="rval" style="color:var(--mute)">—</div>
+      <div class="gauge"><i id="gneedle"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-weight:700;margin-top:6px"><span>0% risk</span><span>100% risk</span></div>
+    </div>
+    <div class="cta" id="cta">
+      <div class="big">Pura ML pipeline,<br><span class="grad">bina code ke</span></div>
+      <ol><li><b>Load</b> data</li><li><b>Explore</b> it</li><li><b>Split</b> train / test</li><li><b>Train</b> a model</li><li><b>Score</b> it</li><li><b>Predict</b></li></ol>
+      <div class="follow">❤ Follow for more tools</div>
+    </div>
+  </section>
+</div>
+
+<div class="cap" id="cap"></div>
+<div id="cursor"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#fff" stroke="#0b1020" stroke-width="1.5" stroke-linejoin="round"/></svg><div class="ring" id="ring"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const T=[0,8.44,18.39,29.15,39.11,48.01,58.04,66.32];
+const END=68.5;
+const titles=[["Welcome","Data → Prediction"],["Lesson 1 of 6","Load the data"],["Lesson 2 of 6","Explore"],["Lesson 3 of 6","Train / test split"],
+  ["Lesson 4 of 6","Train Random Forest"],["Lesson 5 of 6","Test & score"],["Lesson 6 of 6","Predict"]];
+const caps=[
+ [0,"Machine Learning seekhna hai, <em>bina code likhe?</em>"],[4.2,"Ye tool poori <em>ML pipeline</em> visually dikhata hai"],
+ [8.44,"<em>Step 1:</em> Data load karo"],[11.6,"<em>520 patients</em> · 16 symptoms · class: Positive / Negative"],
+ [18.39,"<em>Step 2:</em> Data explore karo"],[22,"<em>Polyuria</em> aur <em>Polydipsia</em> wale zyaadatar Positive"],
+ [29.15,"<em>Step 3:</em> Data split karo"],[32.5,"70% = <em>364 train</em> · 156 test"],
+ [39.11,"<em>Step 4:</em> Random Forest train karo"],[43,"Bahut saare trees <em>vote</em> karte hain → majority wins"],
+ [48.01,"<em>Step 5:</em> Test and Score"],[51.5,"Accuracy <em>97%+</em> · 156 mein sirf <em>4 galtiyan</em>"],
+ [58.04,"<em>Step 6:</em> Naye patient ki details daalo"],[61.6,"Model turant <em>prediction</em> deta hai"],[64.5,"Aise aur tools ke liye <em>follow karo!</em>"]];
+
+/* pipeline svg */
+const nodes=[["📁","File"],["📊","Explore"],["✂️","Sampler"],["🌲","Forest"],["🎯","Score"],["🔮","Predict"]];
+const NX=i=>14+i*82;
+(function(){
+  const svg=$('pipesvg');let h='';
+  for(let i=0;i<5;i++){const x1=NX(i)+49,x2=NX(i+1)+9;
+    h+=`<line x1="${x1}" y1="34" x2="${x2}" y2="34" stroke="#26305a" stroke-width="2" id="ln${i}"/>`+
+       `<circle r="3.5" fill="#3fd2e0" cy="34" cx="${x1}" id="pk${i}" opacity="0"/>`;}
+  svg.innerHTML=h;
+  const pipe=document.querySelector('.pipe');
+  nodes.forEach((n,i)=>{const d=document.createElement('div');d.className='node';d.id='n'+i;d.style.left=NX(i)+'px';
+    d.innerHTML=`<div class="ic">${n[0]}</div>${n[1]}`;pipe.appendChild(d);});
+})();
+let packetT0=-1;
+function setNode(k){for(let i=0;i<6;i++){const n=$('n'+i);n.classList.toggle('on',i===k-1);n.classList.toggle('done',i<k-1);}
+  for(let i=0;i<5;i++){$('ln'+i).setAttribute('stroke',i<k-1?'#5b8cff':'#26305a');}}
+
+/* cursor */
+const cur=$('cursor');
+function moveTo(x,y,dur){cur.style.transitionDuration=(dur||.8)+'s';cur.style.left=x+'px';cur.style.top=y+'px';}
+function click(el){const r=$('ring');r.classList.remove('go');void r.offsetWidth;r.classList.add('go');if(el){el.classList.add('press');setTimeout(()=>el.classList.remove('press'),180);}}
+function centerOf(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
+
+/* table data */
+const rows=[[40,"Male","No","Yes","Yes","Positive"],[58,"Male","No","No","Yes","Positive"],[41,"Male","Yes","No","Yes","Positive"],
+ [45,"Male","No","No","Yes","Positive"],[60,"Male","Yes","Yes","Yes","Positive"],[55,"Male","Yes","Yes","Yes","Positive"],
+ [57,"Male","Yes","Yes","Yes","Positive"],[66,"Male","Yes","Yes","Yes","Positive"],[40,"Male","No","Yes","Yes","Negative"],
+ [28,"Male","No","No","No","Negative"],[37,"Male","No","No","No","Negative"],[34,"Male","No","No","No","Negative"]];
+(function(){
+  const tb=document.querySelector('#tbl tbody');
+  rows.forEach(r=>{const tr=document.createElement('tr');
+    tr.innerHTML=r.slice(0,5).map(v=>`<td class="${v==='Yes'?'y':''}">${v}</td>`).join('')+`<td><span class="tag ${r[5]==='Positive'?'p':'n'}">${r[5]}</span></td>`;
+    tb.appendChild(tr);});
+  const g=$('grid');for(let i=0;i<520;i++)g.appendChild(document.createElement('i'));
+  const f=$('forest');for(let i=0;i<10;i++){const d=document.createElement('div');d.className='tree';d.id='tr'+i;
+    d.innerHTML=`<svg viewBox="0 0 70 80"><g stroke="#5b8cff" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M35 10 L18 34 M35 10 L52 34 M18 34 L9 58 M18 34 L27 58 M52 34 L44 58 M52 34 L61 58" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+      <g fill="#3fd2e0" opacity="0"><circle cx="35" cy="10" r="4.5"/><circle cx="18" cy="34" r="4"/><circle cx="52" cy="34" r="4"/>
+      <circle cx="9" cy="60" r="3.5" fill="#ff6b81"/><circle cx="27" cy="60" r="3.5" fill="#3ddc97"/><circle cx="44" cy="60" r="3.5" fill="#ff6b81"/><circle cx="61" cy="60" r="3.5" fill="#3ddc97"/></g></svg>
+      <div class="vote"></div>`;f.appendChild(d);}
+})();
+
+/* bars: crosstab */
+const XT={Polyuria:{No:[185,77],Yes:[15,243]},Polydipsia:{No:[192,95],Yes:[8,225]}};
+function bars(feat){const d=XT[feat],S=300/290;
+  ['No','Yes'].forEach((k,i)=>{$('bn'+i).style.height=d[k][0]*0.95+'px';$('bn'+i).textContent=d[k][0]>25?d[k][0]:'';
+    $('bp'+i).style.height=d[k][1]*0.95+'px';$('bp'+i).textContent=d[k][1];});}
+
+/* counters */
+function countUp(el,to,dec,suf,dur){const t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/(dur*1000));
+  const e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f);})();}
+
+function setSplit(p){$('sfill').style.width=p+'%';$('knob').style.left=p+'%';$('ptr').textContent=Math.round(p);$('pte').textContent=100-Math.round(p);}
+
+/* timeline */
+const ev=[];const at=(t,f)=>ev.push([t,f]);
+function scene(k){document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('show',i===k));
+  $('lk').textContent=titles[k][0];$('lt').textContent=titles[k][1];$('prog').style.width=(k/6*100)+'%';setNode(k);}
+
+caps.forEach(([t,h])=>at(t,()=>{$('cap').innerHTML='<span>'+h+'</span>';}));
+// 0 intro
+at(0,()=>{scene(0);moveTo(560,700,.01);});
+document.querySelectorAll('#flow div').forEach((d,i)=>at(1.2+i*0.9,()=>d.classList.add('lit')));
+at(1.0,()=>{for(let i=0;i<6;i++)setTimeout(()=>$('n'+i).classList.add('on'),i*800);});
+at(6.4,()=>{for(let i=0;i<6;i++)$('n'+i).classList.remove('on');});
+// 1 file
+at(T[1],()=>{scene(1);});
+at(T[1]+0.3,()=>{const [x,y]=centerOf($('fileicon'));moveTo(x-30,y,.7);});
+at(T[1]+1.2,()=>{click();const fi=$('fileicon');const d=$('drop').getBoundingClientRect(),s=$('stage').getBoundingClientRect();
+  fi.style.left=(d.left-s.left+d.width/2-75-18)+'px';fi.style.top='34px';const[x,y]=centerOf($('drop'));moveTo(x-45,y+4,1.1);$('drop').classList.add('hot');});
+at(T[1]+2.5,()=>{$('drop').innerHTML='✅ diabetes_dataset.csv loaded';$('fileicon').style.opacity=0;$('drop').classList.remove('hot');});
+document.querySelectorAll('#chips1 .chip').forEach((c,i)=>at(T[1]+3.0+i*0.5,()=>c.classList.add('show')));
+document.querySelectorAll('#tbl tbody tr').forEach((r,i)=>at(T[1]+3.4+i*0.22,()=>r.classList.add('show')));
+at(T[1]+5,()=>moveTo(500,880,1.2));
+// 2 explore
+at(T[2],()=>{scene(2);bars('Polyuria');$('instext').textContent='Polyuria = Yes → 243 of 258 are Positive (94%)';});
+at(T[2]+0.6,()=>{const[x,y]=centerOf($('o1'));moveTo(x,y+6,.8);});
+at(T[2]+1.0,()=>{$('ins').classList.add('show');});
+at(T[2]+4.2,()=>{const[x,y]=centerOf($('o2'));moveTo(x,y+6,.8);});
+at(T[2]+5.2,()=>{click($('o2'));$('o1').classList.remove('sel');$('o2').classList.add('sel');bars('Polydipsia');
+  $('ins').classList.remove('show');});
+at(T[2]+5.8,()=>{$('instext').textContent='Polydipsia = Yes → 225 of 233 are Positive (97%)';$('ins').classList.add('show');});
+at(T[2]+8.4,()=>moveTo(500,880,1.2));
+// 3 split
+at(T[3],()=>{scene(3);setSplit(50);});
+at(T[3]+0.6,()=>{const[x,y]=centerOf($('knob'));moveTo(x,y+4,.8);});
+at(T[3]+1.6,()=>{click();const t0=performance.now();const k=$('knob').getBoundingClientRect(),tr=$('slider').getBoundingClientRect();
+  (function f(){const p=Math.min(1,(performance.now()-t0)/1400),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const v=50+20*e;setSplit(v);
+    moveTo(tr.left+tr.width*v/100,k.top+k.height/2+4,.01);if(p<1)requestAnimationFrame(f);})();});
+at(T[3]+3.4,()=>{const cells=[...document.querySelectorAll('#grid i')];
+  // deterministic shuffle so 364 train / 156 test are mixed
+  const idx=cells.map((_,i)=>i);let s=7;for(let i=idx.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+  const test=new Set(idx.slice(0,156));
+  cells.forEach((c,i)=>setTimeout(()=>c.classList.add(test.has(i)?'te':'tr'),i*5));
+  countUp($('ctr'),364,0,'',2.6);countUp($('cte'),156,0,'',2.6);});
+at(T[3]+5,()=>moveTo(500,880,1.2));
+// 4 train
+at(T[4],()=>{scene(4);});
+at(T[4]+0.4,()=>{$('tbar').style.transition='width 3.6s linear';$('tbar').style.width='100%';
+  for(let i=0;i<10;i++)setTimeout(()=>{const t=$('tr'+i);t.querySelector('path').style.strokeDashoffset=0;t.querySelector('g[fill]').style.opacity=1;},i*340);});
+at(T[4]+4.4,()=>{$('patient').classList.add('show');});
+const votes=[1,0,1,1,1,1,1,1,1,1];let vp=0,vn=0;
+votes.forEach((v,i)=>at(T[4]+5.0+i*0.28,()=>{const t=$('tr'+i);t.classList.add(v?'vp':'vn');t.querySelector('.vote').textContent=v?'POS':'NEG';
+  v?vp++:vn++;$('tp').style.width=vp*10+'%';$('tn').style.width=vn*10+'%';}));
+at(T[4]+8.0,()=>$('verdict').classList.add('show'));
+// 5 score
+at(T[5],()=>{scene(5);countUp($('m0'),97.4,1,'%',1.6);countUp($('m1'),0.997,3,'',1.6);countUp($('m2'),98.9,1,'%',1.6);countUp($('m3'),96.9,1,'%',1.6);});
+document.querySelectorAll('.cmg .c').forEach((c,i)=>at(T[5]+3.2+i*0.35,()=>c.classList.add('show')));
+at(T[5]+3.0,()=>{const t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/2000);$('rocr').setAttribute('width',100*(1-Math.pow(1-p,2)));if(p<1)requestAnimationFrame(f);})();});
+at(T[5]+4.6,()=>{const c=document.querySelectorAll('.cmg .c');const[x,y]=centerOf(c[1]);moveTo(x+6,y+8,.8);});
+at(T[5]+6.6,()=>{const c=document.querySelectorAll('.cmg .c');const[x,y]=centerOf(c[2]);moveTo(x+6,y+8,.6);});
+at(T[5]+8.4,()=>moveTo(500,880,1.0));
+// 6 predict
+at(T[6],()=>{scene(6);});
+at(T[6]+0.5,()=>{const[x,y]=centerOf($('pbtn'));moveTo(x+8,y+6,.8);});
+at(T[6]+1.4,()=>{click($('pbtn'));$('rval').textContent='Negative';$('rval').style.color='var(--neg)';$('gneedle').style.left='0%';});
+at(T[6]+2.2,()=>{const[x,y]=centerOf($('t1'));moveTo(x+4,y+6,.7);});
+at(T[6]+3.0,()=>{click();$('t1').classList.add('on');});
+at(T[6]+3.4,()=>{const[x,y]=centerOf($('t2'));moveTo(x+4,y+6,.6);});
+at(T[6]+4.1,()=>{click();$('t2').classList.add('on');});
+at(T[6]+4.6,()=>{const[x,y]=centerOf($('pbtn'));moveTo(x+8,y+6,.6);});
+at(T[6]+5.3,()=>{click($('pbtn'));$('rval').textContent='Positive · 100%';$('rval').style.color='var(--pos)';$('gneedle').style.left='calc(100% - 4px)';
+  $('result').style.borderColor='var(--pos)';});
+at(T[6]+6.8,()=>{moveTo(600,900,.8);$('cta').classList.add('show');$('prog').style.width='100%';for(let i=0;i<6;i++)$('n'+i).classList.add('done');});
+
+/* packets flowing along pipeline links */
+function packets(t){for(let i=0;i<5;i++){const c=$('pk'+i);const active=(t>0.8&&t<7)||(t>=T[1]&&Math.floor(sceneAt(t))-1===i);
+  if(!active){c.setAttribute('opacity',0);continue;}const ph=((t*0.9+i*0.13)%1);const x1=NX(i)+49,x2=NX(i+1)+9;
+  c.setAttribute('cx',x1+(x2-x1)*ph);c.setAttribute('opacity',1);}}
+function sceneAt(t){let k=0;for(let i=0;i<7;i++)if(t>=T[i])k=i;return k;}
+
+ev.sort((a,b)=>a[0]-b[0]);
+window.START=null;
+window.start=function(){const t0=performance.now();window.START=Date.now();let n=0;
+  (function loop(){const t=(performance.now()-t0)/1000;while(n<ev.length&&ev[n][0]<=t){ev[n][1]();n++;}packets(t);
+    if(t<END+1)requestAnimationFrame(loop);})();};
+if(location.hash==='#auto')window.start();
+</script>
+</body>
+</html>
