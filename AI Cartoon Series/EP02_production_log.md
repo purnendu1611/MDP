@@ -1,5 +1,5 @@
 # Episode 2 production log
-- Final video (104 s, 1920x1080 from 768p clips, no burned-in text): https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/zqlj59wg12gqowqmzx31ouxp.mp4
+- Final video, fixed (104 s, Shot 1 reframed, रे-लू pronunciation): https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/u8ep64jsau8ja8jz2cpom855.mp4
 - Same character reference image as Ep 1 v2; MiniMax H3 768p; dialogue voiced in-clip
 - Captions: scripts/EP02_captions.srt | YouTube pack: scripts/EP02_youtube_description.md
 
