@@ -1,0 +1,79 @@
+1
+00:00:00,500 --> 00:00:07,500
+Riya: Neo, aaj shaam match hai! Khelun ya nahi... tum batao!
+
+2
+00:00:08,300 --> 00:00:15,500
+Neo: Main? Main toh decide hi nahi kar sakta!
+
+3
+00:00:16,300 --> 00:00:23,500
+Grad: Decide karna hai? Toh pehle ek neuron ki tarah sochna seekho.
+
+4
+00:00:24,300 --> 00:00:27,500
+Riya: Neuron? Woh toh dimaag mein hota hai na?
+
+5
+00:00:27,600 --> 00:00:31,800
+Grad: Haan! Signal aate hain, neuron unhe tolta hai, phir faisla karta hai.
+
+6
+00:00:32,300 --> 00:00:39,500
+Grad: Har signal ka ek wazan hota hai. Isi ko kehte hain... weight!
+
+7
+00:00:40,300 --> 00:00:42,500
+Riya: Uh-oh, baadal!
+
+8
+00:00:42,600 --> 00:00:47,800
+Grad: Baarish ka signal, bahut bhaari. Nahi ki taraf!
+
+9
+00:00:48,300 --> 00:00:51,800
+Riya: Mummy ka message... homework baaki hai.
+
+10
+00:00:51,900 --> 00:00:55,800
+Neo: Thoda sa wazan... nahi ki taraf.
+
+11
+00:00:56,300 --> 00:01:03,500
+Neo: Dost bula rahe hain! Yeh sabse bhaari... haan ki taraf!
+
+12
+00:01:04,300 --> 00:01:07,800
+Riya: Aur mujhe cricket waise bhi bahut pasand hai!
+
+13
+00:01:07,900 --> 00:01:11,800
+Grad: Yeh pehle ka jhukaav hai, bias!
+
+14
+00:01:12,300 --> 00:01:15,800
+Neo: Haan bhaari hai! Bulb jal gaya, khelo!
+
+15
+00:01:15,900 --> 00:01:19,800
+Grad: Bulb ka jalna hi hai activation!
+
+16
+00:01:20,300 --> 00:01:22,800
+Riya: Arre, baarish shuru!
+
+17
+00:01:22,900 --> 00:01:27,800
+Neo: Ab nahi wala pallda bhaari... bulb band. Aaj nahi.
+
+18
+00:01:28,500 --> 00:01:37,500
+Grad: Ek neuron chhota faisla leta hai. Hazaaron neurons layers mein jude, toh banta hai neural network. Yahi Deep Learning hai.
+
+19
+00:01:38,300 --> 00:01:42,000
+Grad: Aaj wazan humne rakhe. Kal Neo data se khud seekhega!
+
+20
+00:01:42,100 --> 00:01:45,800
+Neo: Aur kal main chai bhi banaunga!

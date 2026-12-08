@@ -47,10 +47,10 @@ NEO: "Dost bula rahe hain! Yeh sabse bhaari... haan ki taraf!"
 
 **Shot 9 (8s).** Riya hugs her bat; Grad points out the scale was already tilted a little towards green.
 RIYA: "Aur mujhe cricket waise bhi bahut pasand hai!"
-GRAD: "Yeh pehle se jhukaav hai, beta. Isse kehte hain bias."
+GRAD: "Yeh pehle ka jhukaav hai, bias!"
 
 **Shot 10 (8s).** Neo concentrates; the green pan is lower; his antenna bulb bursts on, bright yellow.
-NEO: "Sab jod diya... haan bhaari hai! Bulb jal gaya, khelo!"
+NEO: "Haan bhaari hai! Bulb jal gaya, khelo!"
 GRAD: "Bulb ka jalna hi hai activation!"
 
 **Shot 11 (8s).** Rain starts falling; the cloud token grows heavier; the scale tips to red; Neo's bulb dims.
