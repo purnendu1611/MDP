@@ -15,7 +15,7 @@ Is episode mein Neo seekhta hai ki ek **neuron** kaise sochta hai, ek chhote se 
 
 📐 Andar ki Baat (maths):
 z = (−3 × baarish) + (−2 × homework) + (4 × dost) + 1 (bias)
-Agar z > 0 → bulb jalega → KHELO!
+Agar z zero se zyada (positive) → bulb jalega → KHELO!
 - Saaf aasmaan, homework baaki, dost aa rahe: z = 0 − 2 + 4 + 1 = 3 → Khelo ✅
 - Baarish bhi: z = −3 − 2 + 4 + 1 = 0 → Nahi ❌
 
@@ -32,6 +32,6 @@ Agar z > 0 → bulb jalega → KHELO!
 
 **Pinned comment (quiz):**
 🧩 QUIZ: Q1) Bias ka kaam kya hai? Q2) Na baarish, na homework, na dost: Neo ka bulb jalega?
-Jawab comment karo! (Answer: Q2 → z = 0 + 0 + 0 + 1 = 1 > 0, haan jalega!)
+Jawab comment karo! (Answer: Q2 → z = 0 + 0 + 0 + 1 = 1, jo zero se zyada hai, haan jalega!)
 
 **Tags:** neural network hindi, deep learning hinglish, AI for beginners, perceptron explained, machine learning cartoon, AI ki Paathshala

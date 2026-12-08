@@ -13,7 +13,7 @@ Is episode mein seekho **activation functions**: neuron ka "mood"!
 - Non-linearity kyun zaroori: seedhi lakdiyon se gol ketli nahi banti!
 
 📐 Andar ki Baat:
-- Step: f(z) = 1 agar z > 0, warna 0
+- Step: f(z) = 1 agar z positive hai, warna 0
 - Sigmoid: σ(z) = 1 / (1 + e^(−z))
 - ReLU: f(z) = max(0, z)
 - Bina non-linear activation ke, hazaar layers bhi ek hi seedhi line (linear function) ban jaati hain.

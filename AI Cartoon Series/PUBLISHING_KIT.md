@@ -11,10 +11,12 @@ Copy and paste each block as it is.
 - **Channel name:** AI ki Paathshala
 - **Handle:** @AIkiPaathshala (or the closest one that is free)
 - **Channel description:**
-  > AI aur Deep Learning seekho cartoon ke saath, Hinglish mein! 🤖🦉
-  > Neo (ek chhota robot), Professor Grad (samajhdaar ullu) aur Riya ke saath har episode mein ek naya concept: Neuron, Activation, Loss, Gradient Descent... aur aage chalke Agentic AI tak.
-  > Basic se Medium level: school, college aur har curious insaan ke liye.
-  > 📅 Naya episode har hafte | 📱 Short reels Instagram par
+  ```
+  AI aur Deep Learning seekho cartoon ke saath, Hinglish mein! 🤖🦉
+  Neo (ek chhota robot), Professor Grad (samajhdaar ullu) aur Riya ke saath har episode mein ek naya concept: Neuron, Activation, Loss, Gradient Descent... aur aage chalke Agentic AI tak.
+  Basic se Medium level: school, college aur har curious insaan ke liye.
+  📅 Naya episode har hafte | 📱 Short reels Instagram par
+  ```
 - **Playlist 1:** "Season 1: Deep Learning (Hinglish Cartoon)" for Ep 1–8.
 - **Playlist 2:** "AI ki Paathshala Shorts" for all the reels.
 - **Default settings:**
@@ -26,9 +28,11 @@ Copy and paste each block as it is.
 ### Instagram
 - **Name:** AI ki Paathshala | AI in Hinglish
 - **Bio:**
-  > 🤖 AI & Deep Learning, cartoon se, Hinglish mein
-  > 🦉 1 reel = 1 complete topic
-  > 🎬 Full episodes 👇
+  ```
+  🤖 AI & Deep Learning, cartoon se, Hinglish mein
+  🦉 1 reel = 1 complete topic
+  🎬 Full episodes 👇
+  ```
 - **Bio link:** the YouTube Season 1 playlist.
 - **Highlights:** "Season 1" (share every reel to your story, then add it here).
 - When posting: turn on **"AI label"** (Advanced settings → "Add AI label").
@@ -65,7 +69,7 @@ Is episode mein Neo seekhta hai ki ek NEURON kaise sochta hai, ek chhote se tara
 
 📐 Andar ki Baat (maths):
 z = (−3 × baarish) + (−2 × homework) + (4 × dost) + 1 (bias)
-Agar z > 0 → bulb jalega → KHELO!
+Agar z zero se zyada (positive) → bulb jalega → KHELO!
 • Saaf aasmaan, homework baaki, dost aa rahe: z = 0 − 2 + 4 + 1 = 3 → Khelo ✅
 • Baarish bhi: z = −3 − 2 + 4 + 1 = 0 → Nahi ❌
 
@@ -138,7 +142,7 @@ Is episode mein seekho ACTIVATION FUNCTIONS: neuron ka "mood"!
 • Non-linearity kyun zaroori: seedhi lakdiyon se gol ketli nahi banti!
 
 📐 Andar ki Baat:
-• Step: f(z) = 1 agar z > 0, warna 0
+• Step: f(z) = 1 agar z positive hai, warna 0
 • Sigmoid: σ(z) = 1 / (1 + e^(−z))
 • ReLU: f(z) = max(0, z)
 • Bina non-linear activation ke, hazaar layers bhi ek hi seedhi line (linear function) ban jaati hain.
@@ -168,7 +172,7 @@ Q1) ReLU(−5) = ?
 Q2) ReLU(3) = ?
 Q3) Spam email ki probability chahiye: kaunsa activation use karoge?
 Comment karo 👇
-(Ep 1 ka jawab: Bulb jalega! z = 0 + 0 + 0 + 1 = 1 > 0 ✅)
+(Ep 1 ka jawab: Bulb jalega! z = 0 + 0 + 0 + 1 = 1, jo zero se zyada hai ✅)
 ```
 **End screen:** Ep 1 video + subscribe button. When Ep 3 is live, swap in Ep 3.
 
