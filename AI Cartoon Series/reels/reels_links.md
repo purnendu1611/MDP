@@ -9,3 +9,7 @@
 | 5 | Non-linearity kyun zaroori? (24 s) | https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/zmkajc5ecyud27akdo8k30wm.mp4 | https://ai-thumbnails.s3.amazonaws.com/editor/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/e47b7949-37b5-4add-9354-16af04d44e9f.jpeg |
 
 Known issue: in Reel 5 (and Ep 2 at about 1:28), the bendable-wire shot shows a second owl next to Neo. Remake that shot for about 48 credits to fix it.
+
+## With background music (test, waiting for approval)
+- Music track (Lyria, 89 s, light acoustic/tabla/sitar, instrumental): https://ai-music-tracks.s3.us-east-1.amazonaws.com/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/31281307-14c1-4660-b07c-264657c9de02.mp3
+- Reel 1 with music (volume 0.22, fades in/out): https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/a5xrlrdry7ygxhb1b9ffqrlk.mp4
