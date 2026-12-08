@@ -34,3 +34,26 @@ S25 job_dd58c137-28f6-41bc-9f2f-1a23ff76793d 11 line12
 S26 PENDING 8 line13
 COMPOSE job_444b0956-1788-46e6-8b5c-5cd09763df65; S6 job_02b7f356-5a26-4fe1-ad5c-d6ac4442fdd8; S26 job_ef734657-5771-4c41-989e-83e5ed3e80fd
 ```
+
+## v2 (story-first, current version)
+- Final video (106 s, 1920x1080 from 768p clips, no burned-in text): https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/bzcc5aoakmnuhjxbqvurugbx.mp4
+- Character reference image (passed to every shot): https://ai-thumbnails.s3.amazonaws.com/editor/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/2f194058-9d5d-4b3d-9a26-724431d1f276.jpeg
+- Model: MiniMax H3 768p with the reference image; dialogue voiced inside each clip for lip sync
+- Captions: scripts/EP01_v2_captions.srt (upload to YouTube as subtitles)
+
+```
+Shot1  job_b71aa3f8-ac8f-4917-b0bc-6f04ae41b811
+Shot2  job_dc3b1067-f008-424b-84eb-b134ec9dd565
+Shot3  job_3981a2b1-d65d-4a7e-a1b0-ada0ae69c227
+Shot4  job_b6d552c0-bfdd-42d2-8e2c-8507e573efe1
+Shot5  job_b065bd6a-a353-4042-a40b-ce05bb6d6510
+Shot6  job_9cba2c75-f9a4-4c67-adfd-b2549c2b0539
+Shot7  job_d09d425c-0bc2-433e-a857-a83a40d7e1fd
+Shot8  job_f729398d-8db4-48e7-9875-8c900c1f87f3
+Shot9  job_56ab737a-482d-43d1-a576-9f92ea7b783d
+Shot10 job_e1ab8bf0-4916-4254-83ef-334d5f110533
+Shot11 job_7aa75b19-1300-41b0-b034-e35891c4a6fb
+Shot12 job_3ad0683b-a144-48f2-9188-c16913a88981
+Shot13 job_7481e17f-896d-4796-8133-a8dba0353bb5
+Compose job_ce0990e4-93d4-48e1-b0d6-a94601366630
+```
