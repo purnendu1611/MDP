@@ -31,3 +31,9 @@ These descriptions are used **word-for-word** in every video prompt so the chara
 ## World
 - **The Lab-Classroom**: a colourful rooftop classroom in a busy Indian city, with a chalkboard, a chai stall in the corner and a big window showing the city skyline.
 - Look: bright, warm colours; soft 3D cartoon rendering; 16:9 frame.
+
+## Production rules (learned from Episodes 1–2)
+- **Write all dialogue in Devanagari** in video prompts (e.g. "फीकी", "चाशनी"). Roman-script Hindi gets English pronunciation from the voice model. Keep only technical words in English (activation, sigmoid).
+- **Spell technical terms the way they are said:** ReLU → "रे-लू" (ray-loo). Never write acronyms as bare letters.
+- **Framing:** "characters fully inside the frame, entire head and face visible, plenty of headroom" in every prompt.
+- Pass the character reference image to every shot; no text burned onto the video; captions go in a separate .srt file.
