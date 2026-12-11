@@ -86,8 +86,11 @@
   .cta { position: absolute; top: 1240px; left: 50%; transform: translateX(-50%); padding: 30px 46px; border-radius: 100px;
     font: 800 42px "Inter"; white-space: nowrap; color: #0b0b14; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
 
+  /* shift all scene content down to balance the frame (bottom ~290px stays clear for the Shorts/Reels overlay) */
+  #scenes { position: absolute; inset: 0; transform: translateY(100px); }
+
   /* captions */
-  #cap { position: absolute; top: 1440px; left: 60px; right: 60px; text-align: center; z-index: 30;
+  #cap { position: absolute; top: 1530px; left: 60px; right: 60px; text-align: center; z-index: 30;
     font: 850 58px/1.25 "Inter"; text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
   #cap .cw { display: inline-block; margin: 0 7px; padding: 2px 10px; border-radius: 12px; }
   #cap .on { color: #0b0b14; text-shadow: none; }
@@ -232,7 +235,7 @@ window.render = function (t) {
   scenes.forEach((s, k) => s.style.display = k === i ? 'block' : 'none');
   [...bars.children].forEach((b, k) => b.firstChild.style.width = (k < i ? 100 : k > i ? 0 : 100 * clamp(lt / d)) + '%');
   const exit = prog(lt, d - 0.35, 0.35);
-  el.style.opacity = 1 - exit; el.style.transform = `translateY(${-40 * eOut(exit)}px)`;
+  el.style.opacity = 1 - exit; el.style.transform = `scale(${1 + 0.03 * eOut(exit)})`;
   captions(sc, lt, d);
 
   const ws = el.querySelectorAll('.w');
