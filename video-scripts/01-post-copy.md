@@ -40,6 +40,12 @@ Ye books sikhati hain, logon ke saath problem solve karna. 🤝
 #shorts #engineering #engineeringstudents #books #booksforengineers #bookrecommendations #softskills #careeradvice #btech #studentlife #hinglish
 ```
 
+### Tags
+Paste into **Upload → Show more → Tags**. This is a separate box from the description, with a limit of 500 characters. YouTube counts 2 extra for each tag with a space; this list comes to 403.
+```
+books for engineers, non technical books for engineers, books every engineer should read, engineering students, best books for engineering students, soft skills for engineers, btech students, deep work, on writing well, never split the difference, design of everyday things, thinking in systems, how to become a better engineer, better engineer kaise bane, books in hindi, hinglish, shorts
+```
+
 ### Pinned comment
 ```
 Kaunsi book aapne already padhi hai? 👇
@@ -75,6 +81,15 @@ Ye books sikhati hain logon ke saath solve karna. 💡
 
 #engineering #engineeringstudents #booksforengineers #bookrecommendations #softskills #btech #careertips #studentmotivation #readingcommunity #hinglish
 ```
+
+### Tags and keywords
+Instagram has no Tags box. It reads keywords from the caption, on-screen text and alt text instead.
+- **Alt text** (Advanced settings → Accessibility → Write alt text):
+  ```
+  Hinglish reel: 5 non-technical books every engineering student should read – Deep Work, On Writing Well, Never Split the Difference, The Design of Everyday Things and Thinking in Systems – book recommendations for engineers
+  ```
+- **Topics** (Add topics, up to 3): `Books`, `Engineering`, `Career advice`
+- **Location:** optional. Your city can help local students find the Reel.
 
 ### Settings
 - **Cover:** upload `01-non-engineering-books-thumbnail-vertical.png` as the Reel cover. Its key text sits in the middle, so it still reads in the 4:5 grid crop.
