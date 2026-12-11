@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="videos.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; overflow: hidden; }
+  #t { position: relative; overflow: hidden; background: #f6f3ea; color: #0f172a; }
+  /* blueprint paper */
+  #paper { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(15,23,42,.16) 1.6px, transparent 1.8px); background-size: 34px 34px; }
+  #wash { position: absolute; inset: 0; background: radial-gradient(ellipse at 85% 10%, rgba(125,211,252,.45), transparent 55%), radial-gradient(ellipse at 0% 100%, rgba(244,114,182,.35), transparent 55%); }
+  .abs { position: absolute; }
+  .big { font-family: "Inter Display"; font-weight: 900; line-height: .92; letter-spacing: -0.035em; text-transform: uppercase; }
+  .hl { background: linear-gradient(transparent 58%, #7dd3fc 58%, #7dd3fc 92%, transparent 92%); padding: 0 .06em; }
+  .tag { position: absolute; font: 900 1em/1 "Inter"; padding: .38em .7em .34em; border-radius: 999px; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+  .node { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+    font-family: "Inter Display"; font-weight: 900; box-shadow: 0 .12em 0 rgba(15,23,42,.25), 0 .3em .6em rgba(15,23,42,.25); border: .08em solid #fff; }
+  .card { position: absolute; display: flex; align-items: center; gap: .45em; background: #fff; border: .06em solid #0f172a; border-radius: .35em;
+    padding: .3em .55em .3em .3em; box-shadow: .14em .14em 0 #0f172a; }
+  .mini { flex: none; border-radius: .08em .16em .16em .08em; box-shadow: inset .1em 0 0 rgba(0,0,0,.25); }
+  .card b { font: 900 1em/1.05 "Inter Display"; text-transform: uppercase; letter-spacing: -.01em; }
+  .card small { display: block; font: 600 .62em "Inter"; opacity: .7; margin-top: .18em; text-transform: none; }
+  .goal { position: absolute; display: flex; align-items: center; gap: .35em; background: #0f172a; color: #fff; border-radius: .4em;
+    padding: .35em .6em; font: 900 1em "Inter Display"; text-transform: uppercase; box-shadow: .14em .14em 0 #f472b6; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="t"><div id="paper"></div><div id="wash"></div><svg id="road" class="abs" style="inset:0"></svg></div>
+<script>
+const q = new URLSearchParams(location.search), W = +q.get('w'), H = +q.get('h');
+const V = VIDEOS['03-ai-learning-books'], books = V.scenes.filter(s => s.type === 'book');
+const t = document.getElementById('t'); t.style.width = W + 'px'; t.style.height = H + 'px';
+const road = document.getElementById('road'); road.setAttribute('width', W); road.setAttribute('height', H);
+const add = (html, css = {}) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; Object.assign(e.style, css); t.appendChild(e); return e; };
+const short = { 1: 'Statistical Learning', 2: 'Hands-On ML', 3: 'Deep Learning w/ Python', 4: 'Designing ML Systems', 5: 'Weapons of Math Destruction' };
+const step = ['Basics', 'Build', 'Deep learning', 'Deploy', 'Responsibility'];
+const colors = ['#0284c7', '#16a34a', '#c026d3', '#4f46e5', '#e11d48'];
+
+function path(pts) { // smooth curve through points
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += ` C${x0} ${my} ${x1} ${my} ${x1} ${y1}`; }
+  return d;
+}
+function drawRoad(pts, w) {
+  const d = path(pts);
+  road.innerHTML = `
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">${colors.map((c, i) => `<stop offset="${i / 4}" stop-color="${c}"/>`).join('')}</linearGradient></defs>
+    <path d="${d}" fill="none" stroke="#0f172a" stroke-opacity=".12" stroke-width="${w + 26}" stroke-linecap="round" transform="translate(8 10)"/>
+    <path d="${d}" fill="none" stroke="url(#g)" stroke-width="${w}" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="${w * .09}" stroke-dasharray="${w * .45} ${w * .45}" stroke-linecap="round"/>`;
+}
+function stop(i, x, y, size, cardLeft, fs, maxW) {
+  add(`<div class="node">${i + 1}</div>`, { width: size + 'px', height: size + 'px', left: x - size / 2 + 'px', top: y - size / 2 + 'px', background: colors[i], fontSize: size * .5 + 'px', zIndex: 5 });
+  const b = books[i];
+  const card = add(`<div class="card"><div class="mini" style="width:${fs * 1.2}px;height:${fs * 1.7}px;background:linear-gradient(155deg,${b.cover[0]},${b.cover[1]})"></div><div><b>${short[i + 1]}</b><small>${step[i]}</small></div></div>`,
+    { fontSize: fs + 'px', left: cardLeft + 'px', maxWidth: maxW + 'px', zIndex: 6 });
+  card.style.top = (y - card.offsetHeight / 2) + 'px';
+  // connector from node to card
+  add('<div></div>', { position: 'absolute', left: x + size / 2 + 'px', top: y - 2 + 'px', width: Math.max(0, cardLeft - x - size / 2) + 'px', height: '4px', background: '#0f172a', opacity: .35, zIndex: 4 });
+}
+
+if (H > W) {
+  // 1080 x 1920 — Shorts / Reels cover
+  add(`<div class="tag">🤖 AI seekh rahe ho?</div>`, { fontSize: '44px', background: '#0f172a', color: '#fff', left: '70px', top: '140px', transform: 'rotate(-2deg)' });
+  add(`<div class="big abs" style="font-size:150px;left:66px;top:240px">AI ka<br><span class="hl">Roadmap</span></div>`);
+  add(`<div class="abs" style="left:72px;top:540px;font:700 46px 'Inter';color:#334155">5 books · step by step 👇</div>`);
+  const pts = [[150, 690], [270, 800], [150, 990], [270, 1180], [150, 1370], [270, 1560]];
+  drawRoad(pts, 60);
+  add(`<div class="abs" style="left:118px;top:612px;font-size:64px">🚩</div>`);
+  for (let i = 0; i < 5; i++) stop(i, pts[i + 1][0], pts[i + 1][1], 112, 380, 44, 640);
+  add(`<div class="goal">🏁 AI Engineer</div>`, { fontSize: '60px', left: '540px', top: '1680px', transform: 'translateX(-50%) rotate(-2deg)' });
+} else {
+  // 1280 x 720 — YouTube feed
+  add(`<div class="tag">🤖 AI seekh rahe ho?</div>`, { fontSize: '26px', background: '#0f172a', color: '#fff', left: '50px', top: '60px', transform: 'rotate(-2deg)' });
+  add(`<div class="big abs" style="font-size:104px;left:46px;top:130px">AI ka<br><span class="hl">Roadmap</span></div>`);
+  add(`<div class="abs" style="left:52px;top:350px;font:700 30px 'Inter';color:#334155">5 books · step by step 👉</div>`);
+  add(`<div class="goal">🏁 AI Engineer</div>`, { fontSize: '40px', left: '52px', top: '560px', transform: 'rotate(-2deg)' });
+  const pts = [[690, 20], [760, 95], [690, 225], [760, 355], [690, 485], [760, 615]];
+  drawRoad(pts, 38);
+  for (let i = 0; i < 5; i++) stop(i, pts[i + 1][0], pts[i + 1][1], 76, 840, 25, 410);
+}
+</script>
+</body>
+</html>
