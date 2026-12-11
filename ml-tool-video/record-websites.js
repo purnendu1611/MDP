@@ -59,16 +59,16 @@ const S = {
   const cdp=await ctx.newCDPSession(p); const frames=[];
   cdp.on('Page.screencastFrame',async f=>{frames.push({t:f.metadata.timestamp,d:f.data}); try{await cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId});}catch(e){}});
   await cdp.send('Page.startScreencast',{format:'jpeg',quality:88,maxWidth:1080,maxHeight:1920,everyNthFrame:1});
-  const T0=Date.now()/1000;
+  const T0=Date.now()/1000; const clicks=[];
   const h={ idle: ms=>p.waitForTimeout(ms),
     xy: async (tx,ty)=>{ const n=18; for(let i=1;i<=n;i++){const e=i/n,k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2; await p.mouse.move(mx+(tx-mx)*k,my+(ty-my)*k); await p.waitForTimeout(16);}
-        mx=tx;my=ty; await p.waitForTimeout(120); await p.mouse.down(); await p.waitForTimeout(80); await p.mouse.up(); },
+        mx=tx;my=ty; await p.waitForTimeout(120); clicks.push(Date.now()/1000); await p.mouse.down(); await p.waitForTimeout(80); await p.mouse.up(); },
     click: async (loc,scroll)=>{ try{ loc=loc.filter({visible:true}).first();
         if(scroll) await loc.scrollIntoViewIfNeeded({timeout:3000});
         const bb=await loc.boundingBox({timeout:4000}); if(!bb){console.log('nobox');return;}
         const tx=bb.x+bb.width/2, ty=bb.y+bb.height/2; const n=18;
         for(let i=1;i<=n;i++){const e=i/n, k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2; await p.mouse.move(mx+(tx-mx)*k,my+(ty-my)*k); await p.waitForTimeout(16);}
-        mx=tx;my=ty; await p.waitForTimeout(120); await p.mouse.down(); await p.waitForTimeout(80); await p.mouse.up();
+        mx=tx;my=ty; await p.waitForTimeout(120); clicks.push(Date.now()/1000); await p.mouse.down(); await p.waitForTimeout(80); await p.mouse.up();
       }catch(e){console.log('click fail',e.message.split('\n')[0].slice(0,120));} } };
   await cfg.run(p,h);
   await p.waitForTimeout(300);
@@ -79,7 +79,7 @@ const S = {
   frames.forEach((f,i)=>{const fn=`${OUT}/f${String(i).padStart(5,'0')}.jpg`;fs.writeFileSync(fn,Buffer.from(f.d,'base64'));
     const next=i+1<frames.length?frames[i+1].t:T1; list+=`file '${fn}'\nduration ${Math.max(0.001,next-f.t).toFixed(4)}\n`;});
   list+=`file '${OUT}/f${String(frames.length-1).padStart(5,'0')}.jpg'\n`;
-  fs.writeFileSync(`${OUT}/list.txt`,list);
+  fs.writeFileSync(`${OUT}/list.txt`,list); fs.writeFileSync(`${OUT}/clicks.json`,JSON.stringify(clicks.map(c=>+(c-frames[0].t).toFixed(3))));
   console.log(name,'frames',frames.length,'dur',(T1-frames[0].t).toFixed(2));
   await b.close();
 })();

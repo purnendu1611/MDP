@@ -6,9 +6,9 @@ def tf(name,text):
     p=f'{B}/{name}.txt'; open(p,'w').write(text); return p
 sites=[('dts',0,'1','SYSTEM DESIGN','designed-to-scale.vercel.app'),
        ('proto',0,'2','NETWORKING','protocol-explorer-alpha.vercel.app'),
-       ('elec',0,'3','ELECTRONICS 101','electronics-101-six.vercel.app'),
-       ('ard',4,'4','LEARN ARDUINO','learn-arduino-red.vercel.app'),
-       ('rover',0,'5','ROVERKIT','roverkit.vercel.app'),
+       ('elec',2,'3','ELECTRONICS 101','electronics-101-six.vercel.app'),
+       ('ard',5,'4','LEARN ARDUINO','learn-arduino-red.vercel.app'),
+       ('rover',5,'5','ROVERKIT','roverkit.vercel.app'),
        ('algo',0,'6','ALGORITHMS','byte-sized-algorithms.vercel.app')]
 DUR=13
 parts=[]
