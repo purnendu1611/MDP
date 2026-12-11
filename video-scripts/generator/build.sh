@@ -7,7 +7,7 @@ KEY="$1"
 OUT="../videos"; WORK="${WORK_DIR:-/tmp/shorts-work}/$KEY"
 mkdir -p "$OUT" "$WORK"
 
-node -e "global.window={};require('./videos.js');console.log(JSON.stringify(window.VIDEOS['$KEY'].scenes.map(s=>s.say)))" > "$WORK/lines.json"
+node -e "global.window={};require('./videos.js');console.log(JSON.stringify(window.VIDEOS['$KEY'].scenes.map(s=>s.speak||s.say)))" > "$WORK/lines.json"
 
 VOICE=""
 if [[ -n "${PIPER_MODEL:-}" && -f "${PIPER_MODEL}" ]]; then
