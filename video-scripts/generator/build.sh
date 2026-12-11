@@ -10,7 +10,12 @@ mkdir -p "$OUT" "$WORK"
 node -e "global.window={};require('./videos.js');console.log(JSON.stringify(window.VIDEOS['$KEY'].scenes.map(s=>s.speak||s.say)))" > "$WORK/lines.json"
 
 VOICE=""
-if [[ -n "${PIPER_MODEL:-}" && -f "${PIPER_MODEL}" ]]; then
+if [[ -n "${VOICE_LINES_DIR:-}" && -d "${VOICE_LINES_DIR}/$KEY" ]]; then
+  # ready-made voice lines (e.g. vidIQ voiceover): line0.mp3 … one per scene
+  python3 lines_voice.py "$VOICE_LINES_DIR/$KEY" "$WORK/voice.wav" "$WORK/durations.json"
+  VOICE="$WORK/voice.wav"
+  node render.js "$KEY" "$WORK/silent.mp4" "$WORK/durations.json"
+elif [[ -n "${PIPER_MODEL:-}" && -f "${PIPER_MODEL}" ]]; then
   python3 tts.py "${PIPER_BIN:-piper}" "$PIPER_MODEL" "$WORK/lines.json" "$WORK/voice.wav" "$WORK/durations.json"
   VOICE="$WORK/voice.wav"
   node render.js "$KEY" "$WORK/silent.mp4" "$WORK/durations.json"
