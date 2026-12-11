@@ -1,0 +1,34 @@
+REEL 3: Step vs Sigmoid (56 s)
+Video: https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/eg8bf7xv63q256ol1zk5dh7s.mp4
+Cover: https://ai-thumbnails.s3.amazonaws.com/editor/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/9ade4488-578e-43bc-bef0-66cc9d71956b.jpeg
+
+==================== INSTAGRAM ====================
+
+----- CAPTION (copy everything below) -----
+Neo ki chai: kabhi bilkul pheeki 😖, kabhi chashni 🍯! Kyun?
+Kyunki uska neuron sirf ON/OFF sochta tha: STEP FUNCTION 🔛
+Phir aaya dimmer knob 🎛️: SIGMOID, 0 se 1 ke beech, dheere dheere ✨
+Sigmoid batata hai "kitna yakeen": jaise 70% pakka!
+Full episode YouTube par 👆
+
+#ActivationFunction #Sigmoid #StepFunction #MLConcepts #AIkiPaathshala #LearnAI #AIinHindi #DeepLearning #MachineLearning #HinglishEducation #StudyReels #EdTech #CartoonLearning
+
+----- PINNED COMMENT -----
+🧩 Spam email hai ya nahi, iski probability chahiye: Step ya Sigmoid? 👇
+
+
+==================== YOUTUBE SHORTS ====================
+
+----- TITLE -----
+Pheeki chai vs chashni ☕ Step vs Sigmoid Activation #shorts
+
+----- DESCRIPTION -----
+Step = sirf ON/OFF 🔛 | Sigmoid = 0 se 1, smooth dimmer 🎛️ ("kitna yakeen")
+σ(z) = 1 / (1 + e^(−z))
+Full episode: PASTE EPISODE 2 LINK HERE
+#Sigmoid #ActivationFunction #shorts
+
+----- PINNED COMMENT -----
+🧩 Spam email hai ya nahi, iski probability chahiye: Step ya Sigmoid? 👇
+
+Related video (Shorts setting): Episode 2

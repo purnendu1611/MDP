@@ -1,0 +1,34 @@
+REEL 4: ReLU = cricket ke runs (24 s)
+Video: https://assets.vidiq.com/compositions/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/ug7wmwds3otkvwv4dxx0kbh8.mp4
+Cover: https://ai-thumbnails.s3.amazonaws.com/editor/a62ae50b-3a5a-4cc7-b468-b3ffd51c8633/62ee675c-a985-45a1-9d5c-1fa171dccc70.jpeg
+
+==================== INSTAGRAM ====================
+
+----- CAPTION (copy everything below) -----
+Cricket mein runs kabhi minus mein jaate hain? ❌🏏
+Bas yahi hai ReLU (bolo "ray-loo")!
+➖ Negative → 0
+➕ Positive → jitna hai utna
+Aaj ke bade neural networks zyada tar ReLU use karte hain: simple aur fast! ⚡
+f(z) = max(0, z)
+
+#ReLU #ActivationFunctions #DeepLearningBasics #DataScience #AIkiPaathshala #LearnAI #AIinHindi #DeepLearning #MachineLearning #HinglishEducation #StudyReels #EdTech #CartoonLearning
+
+----- PINNED COMMENT -----
+🧩 ReLU(−7) = ? aur ReLU(4) = ? Jawab comment karo 👇
+
+
+==================== YOUTUBE SHORTS ====================
+
+----- TITLE -----
+ReLU = Cricket ke Runs! 🏏 Activation Function in 20 sec #shorts
+
+----- DESCRIPTION -----
+Negative → 0, Positive → jitna hai utna. f(z) = max(0, z) ⚡
+Full episode: PASTE EPISODE 2 LINK HERE
+#ReLU #DeepLearning #shorts
+
+----- PINNED COMMENT -----
+🧩 ReLU(−7) = ? aur ReLU(4) = ? Jawab comment karo 👇
+
+Related video (Shorts setting): Episode 2
